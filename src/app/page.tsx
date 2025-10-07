@@ -1,103 +1,213 @@
-import Image from "next/image";
+"use client";
+
+import Link from 'next/link';
+import ChatBotInterface from '../components/ChatBotInterface';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { ShieldCheck, Database, BarChart3, Globe, Lightbulb, Users } from "lucide-react";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const features = [
+    {
+      icon: <Database className="h-6 w-6" />,
+      title: "Real-time Data Access",
+      description: "Access current groundwater assessment results from INGRES database",
+      details: "Get up-to-date information on groundwater levels, recharge rates, and extraction data for all Indian states."
+    },
+    {
+      icon: <BarChart3 className="h-6 w-6" />,
+      title: "Historical Analysis",
+      description: "Compare groundwater data across years and regions",
+      details: "Analyze trends and patterns with historical data visualization for informed decision-making."
+    },
+    {
+      icon: <Globe className="h-6 w-6" />,
+      title: "Multilingual Support",
+      description: "Query data in multiple Indian languages",
+      details: "Communicate in your preferred language with support for Hindi, Telugu, Tamil, and more."
+    }
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const usageExamples = [
+    {
+      title: "Basic Queries",
+      examples: [
+        "Groundwater status in Maharashtra",
+        "Recharge rate in Gujarat",
+        "Extraction data for Punjab"
+      ]
+    },
+    {
+      title: "Advanced Queries",
+      examples: [
+        "Historical data for Rajasthan",
+        "Show me assessment units in Telangana",
+        "Which states are over-exploited?"
+      ]
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50">
+      {/* Government Header */}
+      <div className="bg-gradient-to-r from-blue-800 to-blue-900 text-white py-4 shadow-lg">
+        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="bg-white p-2 rounded-full">
+              <ShieldCheck className="h-8 w-8 text-blue-800" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold">Central Ground Water Board</h1>
+              <p className="text-blue-200 text-sm">Ministry of Jal Shakti, Government of India</p>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <Badge variant="secondary" className="bg-blue-700 text-blue-100">
+              Official Government Platform
+            </Badge>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        <header className="text-center py-8">
+          <div className="inline-flex items-center justify-center bg-blue-100 text-blue-800 px-4 py-1 rounded-full mb-4">
+            <Lightbulb className="h-4 w-4 mr-2" />
+            <span className="text-sm font-medium">AI-Powered Groundwater Assistant</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            INGRES Groundwater <span className="text-blue-700">ChatBOT</span>
+          </h1>
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+            Access India's comprehensive groundwater resource data through our AI-powered assistant
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <Badge variant="outline" className="text-blue-700 border-blue-700">
+              Central Ground Water Board
+            </Badge>
+            <Badge variant="outline" className="text-blue-700 border-blue-700">
+              Ministry of Jal Shakti
+            </Badge>
+            <Badge variant="outline" className="text-blue-700 border-blue-700">
+              IIT Hyderabad
+            </Badge>
+          </div>
+        </header>
+        
+        <main className="flex flex-col items-center">
+          <div className="w-full max-w-4xl mb-12">
+            <ChatBotInterface />
+          </div>
+          
+          {/* Features Section */}
+          <div className="mb-16 w-full">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">Key Features</h2>
+              <p className="text-gray-600 max-w-2xl mx-auto">
+                Our AI assistant provides comprehensive access to India's groundwater data with advanced capabilities
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {features.map((feature, index) => (
+                <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 border-t-4 border-t-blue-600 rounded-xl">
+                  <CardHeader>
+                    <div className="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                      {feature.icon}
+                    </div>
+                    <CardTitle className="flex items-center text-xl">
+                      <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">
+                        {index + 1}
+                      </span>
+                      {feature.title}
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      {feature.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-700">
+                      {feature.details}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+          
+          {/* How to Use Section */}
+          <Card className="w-full max-w-4xl bg-white shadow-lg mb-16 rounded-xl">
+            <CardHeader>
+              <div className="flex items-center">
+                <Users className="h-6 w-6 text-blue-600 mr-2" />
+                <CardTitle className="text-2xl">How to Use the ChatBOT</CardTitle>
+              </div>
+              <CardDescription>
+                Simple steps to get started with groundwater data queries
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {usageExamples.map((category, index) => (
+                  <div key={index}>
+                    <h3 className="font-bold text-lg text-gray-900 mb-4 flex items-center">
+                      <span className="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-sm mr-2">
+                        {index + 1}
+                      </span>
+                      {category.title}
+                    </h3>
+                    <ul className="space-y-3">
+                      {category.examples.map((example, exIndex) => (
+                        <li key={exIndex} className="flex items-start">
+                          <span className="text-blue-600 mr-2">•</span>
+                          <span className="text-gray-700 font-mono text-sm bg-gray-50 px-3 py-1 rounded">
+                            {example}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                <h4 className="font-bold text-blue-800 mb-2 flex items-center">
+                  <Lightbulb className="h-4 w-4 mr-2" />
+                  Pro Tip
+                </h4>
+                <p className="text-blue-700 text-sm">
+                  Try asking specific questions like "Show me groundwater trends in Rajasthan over the last 5 years" 
+                  for more detailed analysis.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </main>
+        
+        <footer className="text-center py-8 border-t border-gray-200">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="mb-4 md:mb-0">
+              <p className="text-gray-700 font-medium">Powered by</p>
+              <div className="flex flex-wrap justify-center gap-4 mt-2">
+                <span className="text-gray-600">Central Ground Water Board</span>
+                <span className="text-gray-400">|</span>
+                <span className="text-gray-600">Ministry of Jal Shakti</span>
+                <span className="text-gray-400">|</span>
+                <span className="text-gray-600">IIT Hyderabad</span>
+              </div>
+            </div>
+            <div>
+              <Link href="/docs" className="text-blue-700 hover:underline font-medium">
+                View Documentation
+              </Link>
+            </div>
+          </div>
+          <div className="mt-6 text-sm text-gray-500">
+            <p>© {new Date().getFullYear()} Central Ground Water Board. All rights reserved.</p>
+            <p className="mt-1">This is an official government platform. Data is updated regularly.</p>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
